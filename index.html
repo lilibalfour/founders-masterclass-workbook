@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build a Company — Founder's Interactive Workbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #040430;
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: #040430;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10%;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .cover-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 32px;
+    border: 1px solid #444;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .cover h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 400;
+    line-height: 1.0;
+    margin-bottom: 12px;
+  }
+  .cover h1 em {
+    font-style: normal;
+    font-weight: 400;
+    color: #ccc;
+  }
+  .cover-sub {
+    font-size: 18px;
+    color: #99902c;
+    margin-top: 24px;
+    max-width: 540px;
+    font-weight: 300;
+  }
+  .cover-fields {
+    margin-top: 56px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cover-field {
+    border-bottom: 1px solid #99902c;
+    padding-bottom: 8px;
+    min-width: 240px;
+  }
+  .cover-field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 6px;
+  }
+  .cover-field input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+  }
+
+  /* ── GENERAL PAGE ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .page + .page {
+    border-top: 1px solid #ddd;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 8px;
+  }
+  .section-q {
+    font-size: 14px;
+    color: #99902c;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  /* ── KEY CONCEPT BOX ── */
+  .key-concept {
+    border: 1px dashed #bbb;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .key-concept-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 12px;
+  }
+  .key-concept p {
+    font-size: 17px;
+    font-style: italic;
+    color: #99902c;
+    line-height: 1.7;
+  }
+
+  /* ── DARK FRAMEWORK BOX ── */
+  .framework {
+    background: #040430;
+    color: #fff;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+  }
+  .framework-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .framework-sub {
+    font-size: 13px;
+    color: #99902c;
+    text-align: center;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .fw-col h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .fw-col h3 span { color: #99902c; font-weight: 400; }
+  .check-list { list-style: none; }
+  .check-list li {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 10px;
+    padding-left: 22px;
+    position: relative;
+  }
+  .check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #7ec8a0;
+    font-weight: 700;
+  }
+  .x-list { list-style: none; }
+  .x-list li {
+    font-size: 14px;
+    color: #99902c;
+    margin-bottom: 10px;
+    padding-left: 22px;
+    position: relative;
+  }
+  .x-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #e07070;
+    font-weight: 700;
+  }
+
+  /* ── NUMBERED PHASES ── */
+  .phases { margin-bottom: 8px; }
+  .phase {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .phase-num {
+    background: #fff;
+    color: #040430;
+    font-weight: 900;
+    font-size: 13px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .phase-text strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .phase-text span { font-size: 13px; color: #99902c; }
+
+  /* ── GREEN TEMPLATE BOX ── */
+  .template-box {
+    background: #f0f7f2;
+    border: 1px solid #c8e6d4;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+  .template-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #4a8a6a;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .template-sub {
+    font-size: 13px;
+    color: #99902c;
+    font-style: italic;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #99902c;
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+  .write-box {
+    border: 1px solid #bbb;
+    background: #fff;
+    min-height: 72px;
+    padding: 12px 14px;
+    width: 100%;
+    border-radius: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    color: #99902c;
+  }
+  .write-box:focus { outline: 2px solid #4a8a6a; }
+  .write-box-sm { min-height: 44px; }
+  .write-box-lg { min-height: 110px; }
+
+  /* ── EXERCISE BOX ── */
+  .exercise-box {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+  .exercise-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 4px;
+  }
+  .exercise-desc {
+    font-size: 13px;
+    font-style: italic;
+    color: #99902c;
+    margin-bottom: 24px;
+  }
+
+  /* ── TWO-COL TABLE ── */
+  .two-col-table { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .col-header {
+    background: #040430;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: center;
+  }
+
+  /* ── REFLECTION BOX ── */
+  .reflection-box {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+  .reflection-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #99902c;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .reflection-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: #99902c;
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    text-align: center;
+    padding: 48px 10%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    color: #99902c;
+    line-height: 1.5;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    margin: 40px 0;
+  }
+  .pull-quote em { font-style: italic; }
+  .pull-quote strong { font-weight: 900; }
+
+  /* ── OBJECTION CARDS ── */
+  .objection-card {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .obj-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: #040430; }
+  .obj-handle {
+    font-size: 13px;
+    font-style: italic;
+    color: #99902c;
+    margin-bottom: 14px;
+    border-left: 3px solid #4a8a6a;
+    padding-left: 12px;
+    line-height: 1.6;
+  }
+  .obj-label { font-size: 12px; font-weight: 600; color: #99902c; margin-bottom: 6px; }
+
+  /* ── AAAR GRID ── */
+  .aaar { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #040430; }
+  .aaar-cell {
+    background: #f0f7f2;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .aaar-cell h4 { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; color: #040430; }
+  .aaar-cell p { font-size: 13px; color: #99902c; line-height: 1.5; }
+
+  /* ── SCORECARD ── */
+  .scorecard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+  }
+  .scorecard-row:last-child { border-bottom: none; }
+  .scorecard-label { font-size: 14px; color: #99902c; }
+  .scorecard-input {
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    padding: 4px 10px;
+    width: 80px;
+    text-align: center;
+    font-size: 13px;
+    color: #99902c;
+    font-style: italic;
+    background: #fafafa;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── PATH TABLE ── */
+  .path-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  .path-table th {
+    background: #040430;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .path-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .path-table tr:nth-child(even) td { background: #fafafa; }
+  .path-table .yes-no { display: flex; gap: 16px; align-items: center; }
+  .path-table .yes-no label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+  .pros { color: #4a8a6a; font-size: 12px; }
+  .cons { color: #c06060; font-size: 12px; }
+
+  /* ── MIRROR TEST ── */
+  .mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #ddd; margin-top: 16px; }
+  .mirror-cell {
+    background: #fff;
+    padding: 20px 24px;
+  }
+  .mirror-cell.bad { background: #fff5f5; }
+  .mirror-cell.good { background: #f0f7f2; }
+  .mirror-cell .label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 14px;
+  }
+  .bad .label { color: #c06060; }
+  .good .label { color: #4a8a6a; }
+  .mirror-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+  .arrow { color: #99902c; font-size: 18px; }
+
+  /* ── ETHICS CHECKLIST ── */
+  .ethics-list { list-style: none; margin-top: 16px; }
+  .ethics-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px; color: #99902c;
+  }
+  .eth-check {
+    width: 20px; height: 20px;
+    border: 2px solid #7ec8a0;
+    background: #f0f7f2;
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: #4a8a6a;
+    font-weight: 700;
+  }
+
+  /* ── COMMIT PAGE ── */
+  .commit-page {
+    background: #040430;
+    color: #fff;
+    padding: 80px 10%;
+    text-align: center;
+  }
+  .commit-page h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .commit-page p {
+    font-size: 16px;
+    color: #99902c;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+  .commit-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #444;
+    padding: 36px 40px;
+    margin: 0 auto 32px;
+    max-width: 560px;
+    text-align: left;
+  }
+  .commit-box h3 { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #99902c; margin-bottom: 20px; text-align: center; }
+  .commit-check {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 16px; font-size: 14px; color: #ccc;
+  }
+  .commit-chk {
+    width: 18px; height: 18px; border: 1px solid #99902c;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .commit-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    color: #fff;
+    font-style: italic;
+    margin-top: 48px;
+  }
+
+  /* ── DAILY TRACKER ── */
+  .tracker-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tracker-label {
+    font-size: 13px;
+    color: #99902c;
+    width: 180px;
+    flex-shrink: 0;
+  }
+  .tracker-days {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .day-box {
+    width: 28px; height: 28px;
+    border: 1px solid #ccc;
+    background: #f0f7f2;
+    border-radius: 2px;
+    font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: #99902c;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid #ddd; margin: 0; }
+
+  /* ── PRIVACY BANNER ── */
+  .privacy-banner {
+    background: #f0f7f2;
+    border-bottom: 1px solid #c8e6d4;
+    padding: 14px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .privacy-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #2d6a4f;
+  }
+  .privacy-banner-text strong { font-weight: 600; }
+  .privacy-icon { font-size: 18px; flex-shrink: 0; }
+  .privacy-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-save {
+    background: #040430;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.03em;
+    transition: opacity 0.15s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-share {
+    background: transparent;
+    color: #040430;
+    border: 1px solid #040430;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.03em;
+    transition: background 0.15s;
+  }
+  .btn-share:hover { background: #f0f7f2; }
+  .save-status {
+    font-size: 11px;
+    color: #4a8a6a;
+    min-width: 80px;
+  }
+
+  /* ── SHARE MODAL ── */
+  .share-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .share-modal-overlay.open { display: flex; }
+  .share-modal {
+    background: #fff;
+    border-radius: 8px;
+    padding: 36px 40px;
+    max-width: 540px;
+    width: 90%;
+    position: relative;
+  }
+  .share-modal h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #040430;
+    margin-bottom: 8px;
+  }
+  .share-modal p { font-size: 13px; color: #555; margin-bottom: 20px; line-height: 1.6; }
+  .share-url-box {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #040430;
+    word-break: break-all;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    max-height: 80px;
+    overflow-y: auto;
+  }
+  .btn-copy {
+    background: #040430;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    margin-right: 10px;
+  }
+  .btn-close-modal {
+    background: transparent;
+    color: #040430;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 9px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .share-note {
+    font-size: 11px;
+    color: #4a8a6a;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .cover { min-height: auto; padding: 60px 8%; page-break-after: always; }
+    .page { page-break-inside: avoid; }
+    textarea { border: 1px solid #ccc !important; }
+  }
+
+  @media (max-width: 600px) {
+    .two-col, .aaar, .mirror-grid { grid-template-columns: 1fr; }
+    .cover-fields { flex-direction: column; }
+    .path-table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ PRIVACY BANNER -->
+<div class="privacy-banner">
+  <div class="privacy-banner-text">
+    <span class="privacy-icon">🔒</span>
+    <span><strong>Your answers are private.</strong> Everything you write is saved only in your browser — on your device. No one can see your responses unless you choose to share them. Lili and her team have zero access to your data.</span>
+  </div>
+  <div class="privacy-actions">
+    <span class="save-status" id="save-status"></span>
+    <button class="btn-save" onclick="saveNow()">Save Progress</button>
+    <button class="btn-share" onclick="openShareModal()">Share My Workbook →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SHARE MODAL -->
+<div class="share-modal-overlay" id="share-modal">
+  <div class="share-modal">
+    <h3>Share Your Workbook</h3>
+    <p>This link encodes your current responses. Anyone with it can view your workbook exactly as you filled it in. Only share it with people you choose — advisors, co-founders, investors, or mentors.</p>
+    <div class="share-url-box" id="share-url">Generating link…</div>
+    <button class="btn-copy" onclick="copyLink()">Copy Link</button>
+    <button class="btn-close-modal" onclick="closeShareModal()">Close</button>
+    <div class="share-note">✓ This link contains only your workbook data. No personal information is sent to any server. Your privacy is protected by design.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div class="cover-tag">Founders' Masterclass Workbook</div>
+  <h1>HOW TO BUILD<br><em style="color:#99902c;">A COMPANY</em><br>THAT GROWS</h1>
+  <p class="cover-sub">Your interactive guide to ICP, GTM, P&L, unit economics, pitch decks & finding active investors.</p>
+  <div class="cover-fields">
+    <div class="cover-field">
+      <label>Name</label>
+      <input type="text" placeholder="Your name">
+    </div>
+    <div class="cover-field">
+      <label>Company / Idea</label>
+      <input type="text" placeholder="What you're building">
+    </div>
+    <div class="cover-field">
+      <label>Date Started</label>
+      <input type="text" placeholder="Today's date">
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ HOW TO USE -->
+<div class="page">
+  <div class="section-label"></div>
+  <div class="section-title" style="font-family:'Montserrat',sans-serif;">HOW TO USE THIS WORKBOOK</div>
+  <p class="section-q">Each section gives you frameworks to internalize, exercises to complete, and templates to use in real conversations — with investors, customers, and co-founders.</p>
+
+  <div class="framework">
+    <div class="framework-title">Instructions</div>
+    <div class="phases">
+      <div class="phase"><div class="phase-num">1</div><div class="phase-text"><strong>Complete the workbook in order. Don't jump ahead. This is critical.</strong><span>Don't fill this in as a guessing exercise — do the work after the learning.</span></div></div>
+      <div class="phase"><div class="phase-num">2</div><div class="phase-text"><strong>Fill in every framework with your actual business</strong><span>Generic answers don't help. Apply it to what you're building right now.</span></div></div>
+      <div class="phase"><div class="phase-num">3</div><div class="phase-text"><strong>Complete the reflection questions honestly</strong><span>The uncomfortable ones are the most important.</span></div></div>
+      <div class="phase"><div class="phase-num">4</div><div class="phase-text"><strong>Use the templates in real conversations</strong><span>With customers, investors, and advisors — not just on paper.</span></div></div>
+      <div class="phase"><div class="phase-num">5</div><div class="phase-text"><strong>Return to sections as your company evolves</strong><span>Your ICP will change. Your GTM will evolve. Revisit and revise.</span></div></div>
+    </div>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">What You Will Need</div>
+    <div class="two-col">
+      <ul class="check-list">
+        <li>A tablet or laptop</li>
+        <li>Intellectual curiosity to improve learnings</li>
+        <li>Your current business model (even if rough)</li>
+      </ul>
+      <ul class="check-list">
+        <li>Willingness to challenge your assumptions</li>
+        <li>Commitment to apply — not just consume</li>
+        <li>30–45 minutes per section</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 1: REFRAME -->
+<div class="page">
+  <div class="section-label">Section One</div>
+  <div class="section-title">REFRAME WHAT BUILDING A COMPANY IS</div>
+  <p class="section-q"><em>Core Question: What does it actually mean to build a company — and why do most first-time founders get it wrong?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"Building a company isn't about having a great idea. It's about proving that someone will pay for the solution, repeatedly, at a price that makes the math work."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">The Founder Reframe</div>
+    <div class="two-col">
+      <div class="fw-col">
+        <h3>Building is <span style="color:#e07070;">NOT</span> just…</h3>
+        <ul class="x-list">
+          <li>Coding a beautiful product</li>
+          <li>Pitching your vision to VCs</li>
+          <li>Growing a Twitter following</li>
+          <li>Launching on Product Hunt</li>
+          <li>Hiring a big team fast</li>
+        </ul>
+      </div>
+      <div class="fw-col">
+        <h3>Building <span style="color:#7ec8a0;">IS</span>…</h3>
+        <ul class="check-list">
+          <li>Knowing exactly who you serve (ICP)</li>
+          <li>A clear path to market (GTM)</li>
+          <li>Understanding your unit economics</li>
+          <li>Telling the story investors believe (pitch deck)</li>
+          <li>Finding capital that's actually deploying</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Where Are You Already Confused?</div>
+    <div class="exercise-desc">List the 5 things about building a company that feel most unclear, scary, or overwhelming right now:</div>
+    <div class="two-col-table">
+      <div class="col-header">What's Unclear / Scary</div>
+      <div class="col-header">Why It's Blocking Me</div>
+      <textarea class="write-box" placeholder="e.g. I don't know who my real customer is"></textarea>
+      <textarea class="write-box" placeholder="e.g. I keep building features no one asked for"></textarea>
+      <textarea class="write-box"></textarea><textarea class="write-box"></textarea>
+      <textarea class="write-box"></textarea><textarea class="write-box"></textarea>
+      <textarea class="write-box"></textarea><textarea class="write-box"></textarea>
+      <textarea class="write-box"></textarea><textarea class="write-box"></textarea>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: The Founder's Map</div>
+    <div class="exercise-desc">Complete this for your current company or idea:</div>
+    <div class="field-label">My company / idea in one sentence:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">Who I need to convince (customers, investors, partners):</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">What I need them to do (buy, invest, partner, refer):</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">What changes for me if I master all of this:</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section One Reflection</div>
+    <div class="reflection-q">How does reframing company-building as a series of learnable, teachable frameworks change how you approach the next 90 days?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">What's one area of your company where getting better at the fundamentals would immediately unlock progress?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"You're either building with a system<br>or building by guessing. <em>You might as well learn the system.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 2: ICP -->
+<div class="page">
+  <div class="section-label">Section Two</div>
+  <div class="section-title">IDEAL CUSTOMER PROFILE (ICP)</div>
+  <p class="section-q"><em>Core Question: Who exactly are you building for — and how do you find more of them?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"If your ICP is 'anyone who needs this,' you're targeting no one. The more specific your customer, the more clearly you can find, reach, and close them."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">The ICP Framework</div>
+    <div class="framework-sub">You need to know your customer on BOTH dimensions to sell to them:</div>
+    <div class="two-col">
+      <div class="fw-col">
+        <h3>Firmographic <span>(B2B) / Demographic (B2C)</span></h3>
+        <ul class="check-list">
+          <li>Industry / vertical</li>
+          <li>Company size / revenue</li>
+          <li>Role / title of buyer</li>
+          <li>Geography / market</li>
+          <li>Budget range</li>
+        </ul>
+      </div>
+      <div class="fw-col">
+        <h3>Psychographic <span>(What drives them)</span></h3>
+        <ul class="check-list">
+          <li>Their #1 pain right now</li>
+          <li>What a win looks like for them</li>
+          <li>What they've already tried</li>
+          <li>What they fear most</li>
+          <li>Where they spend time online</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Your ICP Profile</div>
+    <div class="template-sub">Fill this in for your primary customer segment:</div>
+
+    <div class="field-label">Who they are (title / role / company type):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">Their #1 business / life problem right now:</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">What they've tried before (and why it didn't work):</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">What success looks like for them in 6 months:</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">Where you find them (channels, communities, events):</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">Who is NOT your ICP (be specific):</div>
+    <textarea class="write-box"></textarea>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: ICP Validation Questions</div>
+    <div class="template-sub">Use these in customer discovery calls — diagnose before you prescribe:</div>
+    <div class="field-label">"Walk me through how you currently handle [problem]…"</div>
+    <textarea class="write-box write-box-sm" placeholder="Your notes / answers you've heard:"></textarea>
+    <div class="field-label">"What's the cost of this problem staying unsolved — in time, money, or stress?"</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">"What would have to be true for you to pay for a solution to this?"</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">"Who else in your network deals with this exact problem?"</div>
+    <textarea class="write-box write-box-sm"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Two Reflection</div>
+    <div class="reflection-q">What assumption about your customer have you been making that you haven't validated yet?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">How does having a tight ICP change how you'd write your website, pitch, and outreach?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"The riches are in the niches.<br><em>Specificity is a competitive advantage.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 3: GTM -->
+<div class="page">
+  <div class="section-label">Section Three</div>
+  <div class="section-title">GO-TO-MARKET (GTM)</div>
+  <p class="section-q"><em>Core Question: How do you actually get your product in front of the right people, at scale, without burning your runway?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"A great product without a GTM strategy is a tree falling in an empty forest. GTM is how you make sure the right people hear the sound."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">The GTM Framework — 5 Phases</div>
+    <div class="phases">
+      <div class="phase"><div class="phase-num">1</div><div class="phase-text"><strong>CHANNEL SELECTION — Where do your ICP buyers live?</strong><span>Inbound, outbound, partner, product-led, community-led, paid?</span></div></div>
+      <div class="phase"><div class="phase-num">2</div><div class="phase-text"><strong>POSITIONING — Why you, why now?</strong><span>The one sentence that makes your ICP say "that's exactly my problem."</span></div></div>
+      <div class="phase"><div class="phase-num">3</div><div class="phase-text"><strong>MOTION — How do you convert interest into revenue?</strong><span>Sales-led, product-led, marketing-led, or hybrid?</span></div></div>
+      <div class="phase"><div class="phase-num">4</div><div class="phase-text"><strong>METRICS — What proves this is working?</strong><span>CAC, conversion rate, time to close, pipeline velocity.</span></div></div>
+      <div class="phase"><div class="phase-num">5</div><div class="phase-text"><strong>ITERATE — What do you cut and what do you double down on?</strong><span>GTM is not a one-time decision. Review weekly.</span></div></div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Your GTM Plan (One Page)</div>
+
+    <div class="field-label">Primary channel (where you'll acquire customers first):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">Your positioning statement: "We help [ICP] who struggle with [problem] to [outcome] — unlike [alternative]."</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">Your sales/conversion motion (how a lead becomes a paying customer):</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">Your 30-day GTM experiment (what you'll test and how you'll measure it):</div>
+    <textarea class="write-box write-box-lg"></textarea>
+
+    <div class="field-label">The metric that tells you this is working:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Three Reflection</div>
+    <div class="reflection-q">What GTM motion have you defaulted to — and is it because it works, or because it feels safe?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">What channel haven't you tried yet that your ICP clearly uses?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"Distribution eats product for breakfast.<br><em>The best product rarely wins — the best-distributed one does.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 4: P&L -->
+<div class="page">
+  <div class="section-label">Section Four</div>
+  <div class="section-title">P&amp;L &amp; UNIT ECONOMICS</div>
+  <p class="section-q"><em>Core Question: Does your business actually make money — and when does it start making a lot of it?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"Revenue is vanity. Profit is sanity. Cash is reality. You can have a 'growing' business that's quietly dying if your unit economics are broken."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">The Unit Economics Framework</div>
+    <div class="framework-sub">Every founder must be able to answer these four numbers:</div>
+    <div class="two-col">
+      <div class="fw-col">
+        <h3>What It Costs You</h3>
+        <ul class="check-list">
+          <li>CAC — Customer Acquisition Cost</li>
+          <li>COGS — Cost of Goods Sold per unit</li>
+          <li>Burn rate — monthly cash out</li>
+          <li>Runway — months until zero</li>
+        </ul>
+      </div>
+      <div class="fw-col">
+        <h3>What It Earns You</h3>
+        <ul class="check-list">
+          <li>LTV — Lifetime Value per customer</li>
+          <li>Gross margin — revenue minus COGS</li>
+          <li>Payback period — months to recoup CAC</li>
+          <li>LTV:CAC ratio — health benchmark (>3x)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Your Unit Economics Snapshot</div>
+    <div class="template-sub">Fill in your current numbers (estimate if you're pre-revenue):</div>
+
+    <div class="field-label">Average contract / order value (ACV or AOV):</div>
+    <textarea class="write-box write-box-sm" placeholder="$"></textarea>
+
+    <div class="field-label">Cost to acquire one customer (CAC — ad spend + sales time + tools ÷ customers won):</div>
+    <textarea class="write-box write-box-sm" placeholder="$"></textarea>
+
+    <div class="field-label">Gross margin per customer (revenue − COGS):</div>
+    <textarea class="write-box write-box-sm" placeholder="$ or %"></textarea>
+
+    <div class="field-label">Estimated lifetime value (LTV — avg revenue × avg retention period):</div>
+    <textarea class="write-box write-box-sm" placeholder="$"></textarea>
+
+    <div class="field-label">LTV:CAC ratio and what it means for your business today:</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">Current monthly burn and runway (months until you need more capital):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">The one unit economics lever that, if improved, changes everything:</div>
+    <textarea class="write-box"></textarea>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: The P&amp;L Gap Method</div>
+    <div class="template-sub">Use this to understand your path to profitability:</div>
+    <div class="field-label">Where you are now (monthly revenue, margin, burn):</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">Cost of staying here (what it costs monthly to not fix the model):</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">Where you need to be to reach breakeven or Series A metrics:</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">The gap — what needs to change and by when:</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Four Reflection</div>
+    <div class="reflection-q">Which number in your P&L are you most afraid to look at closely? Why?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">If you improved your LTV:CAC ratio by 50%, what would that unlock for the business?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"Investors don't fund vision alone.<br><em>They fund vision backed by numbers that make sense.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 5: PITCH DECK -->
+<div class="page">
+  <div class="section-label">Section Five</div>
+  <div class="section-title">THE PITCH DECK</div>
+  <p class="section-q"><em>Core Question: How do you tell your company's story in a way that makes investors lean forward and say "tell me more"?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"The pitch deck isn't a document — it's a conversation starter. The goal isn't to answer every question. The goal is to make them excited enough to ask the next question."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">Framework: The 10-Slide Story Arc</div>
+    <div class="phases">
+      <div class="phase"><div class="phase-num">1</div><div class="phase-text"><strong>THE PROBLEM — Why does this matter right now?</strong><span>Make them feel the pain. Use a real customer story or data.</span></div></div>
+      <div class="phase"><div class="phase-num">2</div><div class="phase-text"><strong>THE SOLUTION — What do you do, in one sentence?</strong><span>If they can't repeat it back, it's not clear enough.</span></div></div>
+      <div class="phase"><div class="phase-num">3</div><div class="phase-text"><strong>MARKET SIZE — TAM / SAM / SOM, and why it's massive</strong><span>Bottom-up is more credible than top-down.</span></div></div>
+      <div class="phase"><div class="phase-num">4</div><div class="phase-text"><strong>TRACTION — What have you proven already?</strong><span>Revenue, users, growth rate, NPS, LOIs, waitlist.</span></div></div>
+      <div class="phase"><div class="phase-num">5</div><div class="phase-text"><strong>PRODUCT — Show, don't tell</strong><span>Screenshots, demo link, or live walkthrough.</span></div></div>
+      <div class="phase"><div class="phase-num">6</div><div class="phase-text"><strong>BUSINESS MODEL — How do you make money?</strong><span>Pricing, margins, path to expansion revenue.</span></div></div>
+      <div class="phase"><div class="phase-num">7</div><div class="phase-text"><strong>GTM — How will you get customers?</strong><span>Your proven channel + your scale plan.</span></div></div>
+      <div class="phase"><div class="phase-num">8</div><div class="phase-text"><strong>COMPETITION — Why you win</strong><span>Honest 2x2 matrix. Don't say "no competition."</span></div></div>
+      <div class="phase"><div class="phase-num">9</div><div class="phase-text"><strong>TEAM — Why you, why now?</strong><span>The unfair advantages, the domain expertise, the obsession.</span></div></div>
+      <div class="phase"><div class="phase-num">10</div><div class="phase-text"><strong>THE ASK — How much, for what, by when?</strong><span>Specific raise amount, use of funds, key milestones.</span></div></div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Pitch Deck Narrative Builder</div>
+
+    <div class="field-label">1. The problem (in one sentence, from your customer's perspective):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">2. Your solution (what you do, for whom, and the key outcome):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">3. Your strongest proof point (the number that makes investors lean in):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">4. Your unfair advantage (why you and your team will win this market):</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">5. Your ask (amount, use of funds, milestones it unlocks):</div>
+    <textarea class="write-box"></textarea>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Build Your Discovery Questions for Investor Meetings</div>
+    <div class="exercise-desc">Write 5 questions you'll ask investors to understand if they're the right fit:</div>
+    <div class="field-label">1.</div><textarea class="write-box write-box-sm" placeholder="e.g. What does your typical first check thesis look like?"></textarea>
+    <div class="field-label">2.</div><textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">3.</div><textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">4.</div><textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">5.</div><textarea class="write-box write-box-sm"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Five Reflection</div>
+    <div class="reflection-q">Which slide in your current deck is the weakest? What would make it stronger?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">If you had 3 minutes with a top investor, what's the one thing you'd make sure they understood?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"Don't listen to understand their objection.<br><em>Listen to understand their investment thesis.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 6: FINDING INVESTORS -->
+<div class="page">
+  <div class="section-label">Section Six</div>
+  <div class="section-title">FINDING INVESTORS WHO ARE ACTIVELY DEPLOYING</div>
+  <p class="section-q"><em>Core Question: How do I find investors who are actually writing checks right now — and get in front of them?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"Fundraising isn't about pitching the most investors. It's about pitching the right investors at the right time in their fund cycle — with warm introductions whenever possible."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">Framework: The 3-Step Close for Investors</div>
+    <div class="phases">
+      <div class="phase"><div class="phase-num">1</div><div class="phase-text"><strong>GET NON-VALUATION COMMITMENT FIRST</strong><span>"Do you think this problem is real and large?" / "Does our traction story make sense to you?" / "Regardless of check size, is this the type of company you back?"</span></div></div>
+      <div class="phase"><div class="phase-num">2</div><div class="phase-text"><strong>SHARE YOUR ROUND WITH CONFIDENCE</strong><span>"We're raising $X at $Y valuation. We already have $Z committed. We're looking for the right lead." — It's not 'would you invest' — it's 'do you want to be part of this round?'</span></div></div>
+      <div class="phase"><div class="phase-num">3</div><div class="phase-text"><strong>STAY SILENT AFTER THE ASK</strong><span>First person to speak after naming the terms loses. Don't justify. Don't apologize. Don't fill the silence.</span></div></div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Investor Targeting Tracker</div>
+    <div class="template-sub">Build your list — only target investors actively deploying in your stage and sector:</div>
+
+    <div class="field-label">My stage (pre-seed / seed / Series A):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">My sector / vertical (be specific):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">Signals an investor is actively deploying (check size, recent portfolio, fund vintage):</div>
+    <textarea class="write-box"></textarea>
+
+    <div class="field-label">My top 10 target investors and the warm intro path to each:</div>
+    <textarea class="write-box write-box-lg"></textarea>
+
+    <div class="field-label">My non-price commitment question before sharing terms:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+
+    <div class="field-label">What I say after sharing the round details (nothing — stay silent):</div>
+    <textarea class="write-box write-box-sm" placeholder="..."></textarea>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: 5 Common Investor Objections + Handles</div>
+
+    <div class="objection-card">
+      <div class="obj-title">1. "The market is too small."</div>
+      <div class="obj-handle">Handle: "That's a fair read of the addressable market today. But here's how we see it expanding as the category matures — [explain]. Early Airbnb looked like a small 'air mattress' market too."</div>
+      <div class="obj-label">Write it in your own words:</div>
+      <textarea class="write-box write-box-sm"></textarea>
+    </div>
+
+    <div class="objection-card">
+      <div class="obj-title">2. "The timing isn't right for us."</div>
+      <div class="obj-handle">Handle: "I completely understand. When would be the right time — and what would need to be true by then for this to fit your thesis? I'd love to stay in touch with updates."</div>
+      <div class="obj-label">Write it in your own words:</div>
+      <textarea class="write-box write-box-sm"></textarea>
+    </div>
+
+    <div class="objection-card">
+      <div class="obj-title">3. "I need to see more traction."</div>
+      <div class="obj-handle">Handle: "That's fair — what specific metric would move the needle for you? I want to make sure when I come back in 90 days, I'm showing you exactly what you need to see."</div>
+      <div class="obj-label">Write it in your own words:</div>
+      <textarea class="write-box write-box-sm"></textarea>
+    </div>
+
+    <div class="objection-card">
+      <div class="obj-title">4. "We don't lead rounds."</div>
+      <div class="obj-handle">Handle: "Got it — who in your network do you think would be the right lead for this? And if we do get a lead, would you want to follow?" (Turn a no into a referral and a conditional yes.)</div>
+      <div class="obj-label">Write it in your own words:</div>
+      <textarea class="write-box write-box-sm"></textarea>
+    </div>
+
+    <div class="objection-card">
+      <div class="obj-title">5. "I'm worried about the competitive landscape."</div>
+      <div class="obj-handle">Handle: "You're right that [competitor] is active here. The reason we win is [specific differentiator]. Our customers who've tried [competitor] specifically come to us because [X]. Let me show you a few data points."</div>
+      <div class="obj-label">Write it in your own words:</div>
+      <textarea class="write-box write-box-sm"></textarea>
+    </div>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">What Happens After You Share Your Round</div>
+    <div class="two-col">
+      <div class="fw-col">
+        <h3>They Respond With…</h3>
+        <ul class="check-list">
+          <li>"We'd like to lead" → Move to term sheet process</li>
+          <li>Clarifying question → Short answer, then re-ask</li>
+          <li>An objection → Handle it (see above)</li>
+          <li>"Send materials" → Follow up in 24 hrs, stay warm</li>
+        </ul>
+      </div>
+      <div class="fw-col">
+        <h3>You Respond With…</h3>
+        <ul class="check-list">
+          <li>Energy — not desperation</li>
+          <li>One tight follow-up email with data room</li>
+          <li>A clear next step or date</li>
+          <li>Silence after you've said your piece</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Six Reflection</div>
+    <div class="reflection-q">What makes you uncomfortable about asking for investment? Where does that come from?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">How would an investor feel if you shared your round confidently versus apologetically?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"The first person to speak after sharing their<br>valuation <em>loses leverage.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 7: MINDSET -->
+<div class="page">
+  <div class="section-label">Section Seven</div>
+  <div class="section-title">FOUNDER MINDSET</div>
+  <p class="section-q"><em>Core Question: Why do some founders keep going through rejection after rejection — and others quit after three nos?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"Building a company is 80% mindset. No great output — product, pitch, or team — comes from a founder running on empty and drowning in self-doubt."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">Rejection Reframe Strategies</div>
+    <div class="framework-sub">When an investor, customer, or partner says no, remember:</div>
+    <div class="phases">
+      <div class="phase"><div class="phase-num">1</div><div class="phase-text"><strong>ADD CONTEXT</strong><span>Maybe they just had a bad fund year. Maybe their LP situation changed. Maybe their portfolio already has a conflict. It's not about you.</span></div></div>
+      <div class="phase"><div class="phase-num">2</div><div class="phase-text"><strong>DISSOCIATE</strong><span>They're not rejecting you as a person — they're declining this conversation at this moment. Your worth is not your raise.</span></div></div>
+      <div class="phase"><div class="phase-num">3</div><div class="phase-text"><strong>GAMIFY</strong><span>Every no gets you closer to yes. Track your nos — most first-time founders need 50–100 investor conversations to close a seed round.</span></div></div>
+      <div class="phase"><div class="phase-num">4</div><div class="phase-text"><strong>LEARN FAST</strong><span>Ask every person who says no: "What would need to be true for this to change?" Their answer is your roadmap.</span></div></div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Your Founder Operating System</div>
+    <div class="exercise-desc">Define the version of you that shows up sharp, clear, and resilient — even on hard days:</div>
+    <div class="field-label">What I do before a high-stakes pitch or customer call:</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">What I believe about myself and this company when things are hard:</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">How I handle a rejection or a bad week:</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">Who I call when I need a reality check or a boost:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">The mantra I return to:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Daily Founder Energy Scorecard</div>
+    <div class="exercise-desc">Track these daily — high energy input drives high-quality output:</div>
+
+    <div class="tracker-row"><div class="tracker-label">Did I talk to a customer?</div><div class="tracker-days">
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+    </div></div>
+    <div class="tracker-row"><div class="tracker-label">Did I move a key metric?</div><div class="tracker-days">
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+    </div></div>
+    <div class="tracker-row"><div class="tracker-label">Did I protect deep work time?</div><div class="tracker-days">
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+    </div></div>
+    <div class="tracker-row"><div class="tracker-label">Did I get enough sleep?</div><div class="tracker-days">
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+    </div></div>
+    <div class="tracker-row"><div class="tracker-label">Did I limit doomscrolling?</div><div class="tracker-days">
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+    </div></div>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Seven Reflection</div>
+    <div class="reflection-q">What's your current relationship with investor rejection? How would you like it to change?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">What's one non-work habit that, if consistent, would make you a sharper, calmer founder?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"No high-quality output<br><em>comes from a depleted founder.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 8: HOW TO GET BETTER -->
+<div class="page">
+  <div class="section-label">Section Eight</div>
+  <div class="section-title">HOW TO GET BETTER</div>
+  <p class="section-q"><em>Core Question: How do I turn frameworks into things I can actually do under pressure?</em></p>
+
+  <div class="key-concept">
+    <div class="key-concept-label">Key Concept</div>
+    <p>"You can fill in every workbook page — but it won't stick until you do it live, in front of a real customer or investor, and debrief what happened."</p>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">Framework: The Improvement Path</div>
+    <div class="two-col">
+      <div class="fw-col">
+        <h3>Stage 1: Get the Words Down <span>(What to Say)</span></h3>
+        <ul class="check-list">
+          <li>Write out your ICP, positioning, and pitch long-form</li>
+          <li>Practice until you can say it without notes</li>
+          <li>Focus on content accuracy first, delivery second</li>
+        </ul>
+      </div>
+      <div class="fw-col">
+        <h3>Stage 2: Get the Delivery Down <span>(How to Say It)</span></h3>
+        <ul class="check-list">
+          <li>Roleplay investor meetings with peers or advisors</li>
+          <li>Record your pitches and customer calls — review them</li>
+          <li>Fast feedback loops = faster skill development</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-title">Template: Pitch / Call Review Scorecard</div>
+    <div class="template-sub">After every investor meeting or key customer call, rate yourself 1–10:</div>
+    <div class="scorecard-row"><div class="scorecard-label">Opening — Did I justify why I was there clearly?</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="scorecard-row"><div class="scorecard-label">Problem framing — Did they feel the pain?</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="scorecard-row"><div class="scorecard-label">Traction / credibility — Did they believe the story?</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="scorecard-row"><div class="scorecard-label">Handling objections — Did I stay calm and redirect?</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="scorecard-row"><div class="scorecard-label">The ask — Was it confident and specific?</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="scorecard-row"><div class="scorecard-label">Overall energy and presence</div><textarea class="scorecard-input" placeholder="1–10"></textarea></div>
+    <div class="field-label" style="margin-top:20px;">What I did well:</div>
+    <textarea class="write-box"></textarea>
+    <div class="field-label">What I'll do differently next time:</div>
+    <textarea class="write-box"></textarea>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Your Practice Schedule</div>
+    <div class="exercise-desc">Commit to a practice cadence:</div>
+    <div class="field-label">I will do a mock investor pitch _____ times per week with: </div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">I will review my calls using (Fathom, Otter, Firefly, recording):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">I will get feedback from (advisor, peer founder, mentor):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">What's stopping me from practicing more — and how I'll remove that barrier:</div>
+    <textarea class="write-box"></textarea>
+  </div>
+
+  <div class="pull-quote">"The reason most founders struggle in the room<br><em>is because they didn't practice before they got there.</em>"</div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════ SECTION 9: WHERE THIS TAKES YOU -->
+<div class="page">
+  <div class="section-label">Section Nine</div>
+  <div class="section-title">WHERE MASTERING THIS TAKES YOU</div>
+  <p class="section-q"><em>Core Question: If I actually learn all of this — what does my company look like in 12 months?</em></p>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Your Path Forward</div>
+    <div class="exercise-desc">Rate each topic based on your current priorities — then enroll in Founders' Masterclass to go deep on every one:</div>
+    <table class="path-table">
+      <thead><tr><th>Topic</th><th>What You'll Get</th><th>For Me?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ICP Deep Dive</strong></td><td class="pros">Nail your ideal customer profile, stop wasting time on bad-fit leads</td><td><div class="yes-no"><label><input type="radio" name="icp"> Yes</label><label><input type="radio" name="icp"> Not yet</label></div></td></tr>
+        <tr><td><strong>GTM Strategy</strong></td><td class="pros">Build a repeatable channel to acquire customers without burning budget</td><td><div class="yes-no"><label><input type="radio" name="gtm"> Yes</label><label><input type="radio" name="gtm"> Not yet</label></div></td></tr>
+        <tr><td><strong>P&L Mastery</strong></td><td class="pros">Understand your numbers well enough to run them in any board meeting</td><td><div class="yes-no"><label><input type="radio" name="pnl"> Yes</label><label><input type="radio" name="pnl"> Not yet</label></div></td></tr>
+        <tr><td><strong>Unit Economics</strong></td><td class="pros">Know your CAC, LTV, payback — and how to improve each one</td><td><div class="yes-no"><label><input type="radio" name="ue"> Yes</label><label><input type="radio" name="ue"> Not yet</label></div></td></tr>
+        <tr><td><strong>Pitch Deck</strong></td><td class="pros">Build a deck that gets second meetings — not polite nos</td><td><div class="yes-no"><label><input type="radio" name="deck"> Yes</label><label><input type="radio" name="deck"> Not yet</label></div></td></tr>
+        <tr><td><strong>Finding Active Investors</strong></td><td class="pros">Build a targeted list of investors actually writing checks in your space</td><td><div class="yes-no"><label><input type="radio" name="inv"> Yes</label><label><input type="radio" name="inv"> Not yet</label></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">Exercise: Your Founder Vision — 12 Months From Now</div>
+    <div class="field-label">If I master everything in Founders' Masterclass, my company will look like this in 12 months:</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="field-label">The one skill I'm most excited to develop first:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">My first step is:</div>
+    <textarea class="write-box write-box-sm"></textarea>
+    <div class="field-label">I will take that step by (date):</div>
+    <textarea class="write-box write-box-sm"></textarea>
+  </div>
+
+  <div class="reflection-box">
+    <div class="reflection-title">Section Nine Reflection</div>
+    <div class="reflection-q">Why are you building this company? What's the real reason — beyond the exit or the money?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+    <div class="reflection-q">What would your life look like in 12 months if you got good at every skill in Founders' Masterclass?</div>
+    <textarea class="write-box write-box-lg"></textarea>
+  </div>
+
+  <div class="pull-quote">"The reason most founders never scale<br>is because they try to skip from idea to growth<br><em>instead of: idea → ICP → GTM → economics → raise.</em>"</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ COMMIT PAGE -->
+<div class="commit-page">
+  <h2>YOU'VE COMPLETED THE<br>FOUNDERS' MASTERCLASS WORKBOOK.</h2>
+  <p>But here's the truth: completing the workbook isn't the finish line. It's the starting line.</p>
+
+  <div class="commit-box">
+    <h3>Your Commitment</h3>
+    <div class="commit-check"><div class="commit-chk"></div>Enroll in Founders' Masterclass and get one-on-one help with every section.</div>
+    <div class="commit-check"><div class="commit-chk"></div>Build my ICP profile with real customer conversations</div>
+    <div class="commit-check"><div class="commit-chk"></div>Run my unit economics numbers — honestly</div>
+    <div class="commit-check"><div class="commit-chk"></div>Draft and rehearse my pitch deck 10+ times before going live</div>
+    <div class="commit-check"><div class="commit-chk"></div>Build my investor list and start warm outreach this week</div>
+  </div>
+
+  <div style="max-width:560px;margin:0 auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#99902c;margin-bottom:8px;">By Date</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px solid #99902c;width:100%;color:#fff;font-size:16px;font-family:'Montserrat',sans-serif;outline:none;padding-bottom:6px;">
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#99902c;margin-bottom:8px;">Signature</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px solid #99902c;width:100%;color:#fff;font-size:16px;font-family:'Montserrat',sans-serif;outline:none;padding-bottom:6px;">
+    </div>
+  </div>
+
+  <div class="commit-cta">You're either building with a system<br>or building by hoping.<br><strong>Now go build with a system.</strong></div>
+</div>
+
+<script>
+// ── STORAGE KEY ──
+var STORAGE_KEY = 'fmw_data_v1';
+
+// ── COLLECT ALL INPUTS ──
+function collectData() {
+  var data = {};
+  document.querySelectorAll('textarea, input[type="text"], input[type="radio"]:checked').forEach(function(el, i) {
+    var key = el.dataset.fid || (el.tagName + '_' + i + '_' + el.name);
+    if (el.type === 'radio') {
+      data[el.name + '__radio'] = el.value;
+    } else {
+      data[key] = el.value;
+    }
+  });
+  return data;
+}
+
+// ── ASSIGN STABLE IDS ──
+function assignIds() {
+  var counters = {};
+  document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
+    if (!el.dataset.fid) {
+      var tag = el.tagName.toLowerCase();
+      counters[tag] = (counters[tag] || 0) + 1;
+      el.dataset.fid = tag + '_' + counters[tag];
+    }
+  });
+}
+
+// ── RESTORE DATA ──
+function restoreData(data) {
+  if (!data) return;
+  document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
+    var key = el.dataset.fid;
+    if (key && data[key] !== undefined) el.value = data[key];
+  });
+  // Restore radio buttons
+  Object.keys(data).forEach(function(k) {
+    if (k.endsWith('__radio')) {
+      var name = k.replace('__radio', '');
+      var radio = document.querySelector('input[type="radio"][name="' + name + '"][value="' + data[k] + '"]');
+      if (radio) radio.checked = true;
+    }
+  });
+}
+
+// ── SAVE TO LOCALSTORAGE ──
+function saveNow() {
+  try {
+    var data = collectData();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    var status = document.getElementById('save-status');
+    status.textContent = '✓ Saved';
+    setTimeout(function() { status.textContent = ''; }, 2500);
+  } catch(e) {
+    console.warn('Save failed:', e);
+  }
+}
+
+// ── AUTOSAVE ON INPUT (debounced) ──
+var autosaveTimer;
+function scheduleAutosave() {
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(function() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+    } catch(e) {}
+  }, 1200);
+}
+
+// ── SHARE LINK ──
+function openShareModal() {
+  var data = collectData();
+  var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  var url = window.location.origin + window.location.pathname + '?d=' + encoded;
+  document.getElementById('share-url').textContent = url;
+  document.getElementById('share-modal').classList.add('open');
+}
+
+function closeShareModal() {
+  document.getElementById('share-modal').classList.remove('open');
+}
+
+function copyLink() {
+  var url = document.getElementById('share-url').textContent;
+  navigator.clipboard.writeText(url).then(function() {
+    var btn = document.querySelector('.btn-copy');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy Link'; }, 2000);
+  }).catch(function() {
+    // fallback
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+// ── LOAD FROM URL PARAM (shared link) or LOCALSTORAGE ──
+function loadData() {
+  var params = new URLSearchParams(window.location.search);
+  var d = params.get('d');
+  if (d) {
+    try {
+      var data = JSON.parse(decodeURIComponent(escape(atob(d))));
+      restoreData(data);
+      // Show read-only banner note
+      var banner = document.querySelector('.privacy-banner-text span');
+      banner.innerHTML = '<strong>📖 Viewing a shared workbook.</strong> This is a read-only snapshot shared with you. Changes you make here will not affect the original owner\'s workbook.';
+      return;
+    } catch(e) { console.warn('Could not decode shared data', e); }
+  }
+  // Load from localStorage
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) restoreData(JSON.parse(saved));
+  } catch(e) {}
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+  assignIds();
+  loadData();
+  document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
+    el.addEventListener('input', scheduleAutosave);
+  });
+  document.querySelectorAll('input[type="radio"]').forEach(function(el) {
+    el.addEventListener('change', scheduleAutosave);
+  });
+});
+</script>
+</body>
+</html>
