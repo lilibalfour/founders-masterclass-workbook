@@ -342,14 +342,15 @@
   /* ── PULL QUOTE ── */
   .pull-quote {
     text-align: center;
-    padding: 48px 10%;
+    padding: 48px 60px;
+    max-width: 700px;
+    margin: 40px auto;
     font-family: 'Montserrat', sans-serif;
     font-size: clamp(20px, 3vw, 30px);
     color: #99902c;
     line-height: 1.5;
     border-top: 1px solid #ddd;
     border-bottom: 1px solid #ddd;
-    margin: 40px 0;
   }
   .pull-quote em { font-style: italic; }
   .pull-quote strong { font-weight: 900; }
@@ -676,6 +677,7 @@
     .two-col, .aaar, .mirror-grid { grid-template-columns: 1fr; }
     .cover-fields { flex-direction: column; }
     .path-table { font-size: 12px; }
+    .pull-quote { padding: 40px 24px; }
   }
 </style>
 </head>
@@ -685,7 +687,7 @@
 <div class="privacy-banner">
   <div class="privacy-banner-text">
     <span class="privacy-icon">🔒</span>
-    <span><strong>Your answers are private.</strong> Everything you write is saved only in your browser — on your device. No one can see your responses unless you choose to share them. Lili and her team have zero access to your data.</span>
+    <span><strong>Your answers are private.</strong> Everything you write is saved only in your browser — on your device. No one can see your responses unless you choose to share them.</span>
   </div>
   <div class="privacy-actions">
     <span class="save-status" id="save-status"></span>
@@ -1309,7 +1311,7 @@
       <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
     </div></div>
     <div class="tracker-row"><div class="tracker-label">Did I get enough sleep?</div><div class="tracker-days">
-      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
+      <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
     </div></div>
     <div class="tracker-row"><div class="tracker-label">Did I limit doomscrolling?</div><div class="tracker-days">
       <div class="day-box">M</div><div class="day-box">T</div><div class="day-box">W</div><div class="day-box">T</div><div class="day-box">F</div><div class="day-box">S</div><div class="day-box">S</div>
@@ -1469,10 +1471,8 @@
 </div>
 
 <script>
-// ── STORAGE KEY ──
 var STORAGE_KEY = 'fmw_data_v1';
 
-// ── COLLECT ALL INPUTS ──
 function collectData() {
   var data = {};
   document.querySelectorAll('textarea, input[type="text"], input[type="radio"]:checked').forEach(function(el, i) {
@@ -1486,7 +1486,6 @@ function collectData() {
   return data;
 }
 
-// ── ASSIGN STABLE IDS ──
 function assignIds() {
   var counters = {};
   document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
@@ -1498,14 +1497,12 @@ function assignIds() {
   });
 }
 
-// ── RESTORE DATA ──
 function restoreData(data) {
   if (!data) return;
   document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
     var key = el.dataset.fid;
     if (key && data[key] !== undefined) el.value = data[key];
   });
-  // Restore radio buttons
   Object.keys(data).forEach(function(k) {
     if (k.endsWith('__radio')) {
       var name = k.replace('__radio', '');
@@ -1515,7 +1512,6 @@ function restoreData(data) {
   });
 }
 
-// ── SAVE TO LOCALSTORAGE ──
 function saveNow() {
   try {
     var data = collectData();
@@ -1528,7 +1524,6 @@ function saveNow() {
   }
 }
 
-// ── AUTOSAVE ON INPUT (debounced) ──
 var autosaveTimer;
 function scheduleAutosave() {
   clearTimeout(autosaveTimer);
@@ -1539,7 +1534,6 @@ function scheduleAutosave() {
   }, 1200);
 }
 
-// ── SHARE LINK ──
 function openShareModal() {
   var data = collectData();
   var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
@@ -1559,7 +1553,6 @@ function copyLink() {
     btn.textContent = 'Copied!';
     setTimeout(function() { btn.textContent = 'Copy Link'; }, 2000);
   }).catch(function() {
-    // fallback
     var ta = document.createElement('textarea');
     ta.value = url;
     document.body.appendChild(ta);
@@ -1569,7 +1562,6 @@ function copyLink() {
   });
 }
 
-// ── LOAD FROM URL PARAM (shared link) or LOCALSTORAGE ──
 function loadData() {
   var params = new URLSearchParams(window.location.search);
   var d = params.get('d');
@@ -1577,20 +1569,17 @@ function loadData() {
     try {
       var data = JSON.parse(decodeURIComponent(escape(atob(d))));
       restoreData(data);
-      // Show read-only banner note
       var banner = document.querySelector('.privacy-banner-text span');
       banner.innerHTML = '<strong>📖 Viewing a shared workbook.</strong> This is a read-only snapshot shared with you. Changes you make here will not affect the original owner\'s workbook.';
       return;
     } catch(e) { console.warn('Could not decode shared data', e); }
   }
-  // Load from localStorage
   try {
     var saved = localStorage.getItem(STORAGE_KEY);
     if (saved) restoreData(JSON.parse(saved));
   } catch(e) {}
 }
 
-// ── INIT ──
 document.addEventListener('DOMContentLoaded', function() {
   assignIds();
   loadData();
